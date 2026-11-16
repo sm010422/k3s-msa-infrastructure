@@ -1,0 +1,22 @@
+# bunpuri (취준생 분노 해소 서비스). Manifests live in the app's own repo (k8s/);
+# its CI pins the image tag there, so no Image Updater write-back is needed.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: bunpuri
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/sm010422/bunpuri.git
+    targetRevision: main
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: bunpuri
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

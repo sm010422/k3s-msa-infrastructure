@@ -49,6 +49,12 @@ data:
         static_configs:
           - targets: ["target-tracking-service.c4i.svc.cluster.local:8080"]
 
+      # bunpuri -- Spring Boot Actuator + Micrometer (Hikari·JVM·Tomcat 지표로 부하 실측)
+      - job_name: bunpuri
+        metrics_path: /actuator/prometheus
+        static_configs:
+          - targets: ["bunpuri.bunpuri.svc.cluster.local:8080"]
+
       # headlamp -- k8s 대시보드 자체 메트릭 (HEADLAMP_CONFIG_METRICS_ENABLED=true).
       # 공식 예시 매니페스트는 별도 9090 포트로 노출되는 것처럼 컨테이너 포트를
       # 선언해두지만, 실제 로그("Listen address: :4466" + "prometheus metrics
