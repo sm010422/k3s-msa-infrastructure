@@ -6,7 +6,7 @@ metadata:
   labels:
     app: kube-state-metrics
 spec:
-  replicas: 1
+  replicas: 0 # paused 2026-12-23 — see docs/Pausing-Monitoring-and-ArgoCD-Addons.md
   selector:
     matchLabels:
       app: kube-state-metrics

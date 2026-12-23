@@ -14,6 +14,9 @@ spec:
       labels:
         app: node-exporter
     spec:
+      # paused 2026-12-23 — no node has this label, so no pod is scheduled. Remove to restore.
+      nodeSelector:
+        homelab/paused: "true"
       hostNetwork: true
       hostPID: true
       # master(k3s-master)엔 node-role.kubernetes.io/master:NoSchedule 테인트가 있음.
